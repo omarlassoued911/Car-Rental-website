@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTHAGE WHEELS — Browse Vehicles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-admin">
+
+  <!-- Shared navigation injected here by main.js -->
+  <div id="shared-nav"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="section-header" style="margin-bottom:0">
+        <div>
+          <div class="section-title" style="font-size:28px">Browse Vehicles</div>
+          <div class="section-sub">Explore our full fleet — filter, sort, and book your next ride</div>
+        </div>
+        <button class="btn btn-primary" onclick="openBookingModal()">+ New Booking</button>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="filter-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button class="filter-chip active" onclick="filterVehicles('all', this)">All Vehicles</button>
+          <button class="filter-chip" onclick="filterVehicles('available', this)">✦ Available</button>
+          <button class="filter-chip" onclick="filterVehicles('sedan', this)">Sedan</button>
+          <button class="filter-chip" onclick="filterVehicles('suv', this)">SUV</button>
+          <button class="filter-chip" onclick="filterVehicles('electric', this)">Electric</button>
+          <button class="filter-chip" onclick="filterVehicles('luxury', this)">Luxury</button>
+          <button class="filter-chip" onclick="filterVehicles('van', this)">Van</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <label class="form-label" style="white-space:nowrap;margin:0">Sort by:</label>
+          <select class="form-select" style="width:auto;min-width:160px;border-radius:999px;padding:10px 16px" onchange="sortVehicles(this.value)">
+            <option value="name">Name A–Z</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vehicle Grid — populated dynamically by app.js renderVehicleGrid() -->
+      <!--
+        NOTE FOR DEVELOPER:
+        Each vehicle card image is rendered by JavaScript using the `image` property from the VEHICLES array in app.js.
+        To swap in real images, update each vehicle object's `image` field, e.g.:
+          { id:1, name:'Tesla Model 3', image:'images/tesla.jpg', ... }
+        The placeholder path 'images/tesla.jpg' (etc.) should point to your actual car photo files.
+        The <img> rendered inside each .vehicle-img uses: object-fit: cover at 56.25% aspect ratio.
+      -->
+      <div class="vehicle-grid" id="vehicle-grid">
+        <!-- Cards are injected here by renderVehicleGrid() in app.js -->
+        <!-- Skeleton placeholders shown before JS loads -->
+        <div class="vehicle-card" style="pointer-events:none;opacity:.45">
+          <div class="vehicle-img">
+            <!-- REPLACE: swap src with your actual car image path -->
+            <img src="PLACEHOLDER-CAR-IMAGE.jpg" alt="Vehicle Image" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+          </div>
+          <div class="vehicle-body">
+            <div style="height:20px;border-radius:8px;background:rgba(255,255,255,.06)"></div>
+            <div style="height:14px;width:60%;border-radius:8px;background:rgba(255,255,255,.04)"></div>
+            <div style="height:14px;border-radius:8px;background:rgba(255,255,255,.04)"></div>
+          </div>
+        </div>
+        <div class="vehicle-card" style="pointer-events:none;opacity:.3">
+          <div class="vehicle-img">
+            <img src="PLACEHOLDER-CAR-IMAGE.jpg" alt="Vehicle Image" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+          </div>
+          <div class="vehicle-body">
+            <div style="height:20px;border-radius:8px;background:rgba(255,255,255,.06)"></div>
+            <div style="height:14px;width:60%;border-radius:8px;background:rgba(255,255,255,.04)"></div>
+            <div style="height:14px;border-radius:8px;background:rgba(255,255,255,.04)"></div>
+          </div>
+        </div>
+        <div class="vehicle-card" style="pointer-events:none;opacity:.15">
+          <div class="vehicle-img">
+            <img src="PLACEHOLDER-CAR-IMAGE.jpg" alt="Vehicle Image" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+          </div>
+          <div class="vehicle-body">
+            <div style="height:20px;border-radius:8px;background:rgba(255,255,255,.06)"></div>
+            <div style="height:14px;width:60%;border-radius:8px;background:rgba(255,255,255,.04)"></div>
+            <div style="height:14px;border-radius:8px;background:rgba(255,255,255,.04)"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared modals injected here by main.js -->
+  <div id="shared-modals"></div>
+  <script src="app.js"></script>
+</body>
+</html>

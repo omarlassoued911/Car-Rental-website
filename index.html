@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTHAGE WHEELS — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-admin">
+  <div id="shared-nav"></div>
+
+  <main class="main">
+    <div class="content">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-tag">Premium car rental</div>
+          <h1>Exotic, luxury and sports car rental<br>on one premium platform</h1>
+          <p>Discover dream cars with fast booking, local delivery, and curated premium service for every journey.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="navTo('vehicles')">Browse Cars</button>
+            <button class="btn btn-ghost" onclick="navTo('bookings')">Book Today</button>
+          </div>
+        </div>
+        <div class="hero-emoji">
+          <img src="images/lambo.jpg" alt="Lamborghini">
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card yellow">
+          <div class="stat-icon"></div>
+          <div class="stat-value" id="stat-total">24</div>
+          <div class="stat-label">Total Vehicles</div>
+          <div class="stat-change up">↑ 2 added this month</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon"></div>
+          <div class="stat-value" id="stat-available">14</div>
+          <div class="stat-label">Available Now</div>
+          <div class="stat-change up">↑ 58% utilization</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon"></div>
+          <div class="stat-value" id="stat-rented">8</div>
+          <div class="stat-label">Currently Rented</div>
+          <div class="stat-change down">↓ 2 returning today</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon"></div>
+          <div class="stat-value">TND 13.9K</div>
+          <div class="stat-label">Monthly Revenue</div>
+          <div class="stat-change up">↑ 18% vs last month</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="section-header">
+            <div>
+              <div class="section-title">Upcoming Returns</div>
+              <div class="section-sub">Vehicles due back in the next 7 days</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Vehicle</th><th>Renter</th><th>Return Date</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tesla Model 3</strong></td>
+                  <td>Adem Sghaier</td>
+                  <td class="td-mono">Apr 14, 2026</td>
+                  <td><span class="pill pill-orange">On Rent</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="showToast('Return processed!','success')">Process</button></td>
+                </tr>
+                <tr>
+                  <td><strong>BMW X5</strong></td>
+                  <td>Yassine Baccouche</td>
+                  <td class="td-mono">Apr 15, 2026</td>
+                  <td><span class="pill pill-orange">On Rent</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="showToast('Return processed!','success')">Process</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Ford Transit</strong></td>
+                  <td>Ayoub Messaoudi</td>
+                  <td class="td-mono">Apr 17, 2026</td>
+                  <td><span class="pill pill-blue">Extended</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="showToast('Return processed!','success')">Process</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Porsche 911</strong></td>
+                  <td>Motez Ben Salah</td>
+                  <td class="td-mono">Apr 19, 2026</td>
+                  <td><span class="pill pill-orange">On Rent</span></td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="showToast('Return processed!','success')">Process</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header">
+            <div class="section-title">Fleet Status</div>
+          </div>
+          <div class="activity-feed">
+            <div class="gauge-row">
+              <div class="gauge-item">
+                <div class="gauge-label"><span>Available</span><span style="color:var(--green)">58%</span></div>
+                <div class="gauge-bar"><div class="gauge-fill" style="width:58%;background:var(--green)"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-label"><span>Rented Out</span><span style="color:var(--accent2)">33%</span></div>
+                <div class="gauge-bar"><div class="gauge-fill" style="width:33%;background:var(--accent2)"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-label"><span>Maintenance</span><span style="color:var(--red)">9%</span></div>
+                <div class="gauge-bar"><div class="gauge-fill" style="width:9%;background:var(--red)"></div></div>
+              </div>
+            </div>
+            <div style="padding:0 20px 16px">
+              <div class="section-header" style="margin-bottom:12px">
+                <div class="section-title" style="font-size:16px">Live Activity</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:var(--green)"></div>
+              <div class="feed-content">
+                <div class="feed-text"><strong>Tesla Model S</strong> returned by Adem Sghaier</div>
+                <div class="feed-time">2 min ago</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:var(--blue)"></div>
+              <div class="feed-content">
+                <div class="feed-text"><strong>New booking</strong> for Honda Civic — 3 days</div>
+                <div class="feed-time">18 min ago</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:var(--accent)"></div>
+              <div class="feed-content">
+                <div class="feed-text"><strong>Toyota Camry</strong> added to fleet</div>
+                <div class="feed-time">1 hr ago</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot" style="background:var(--red)"></div>
+              <div class="feed-content">
+                <div class="feed-text"><strong>Audi A4</strong> scheduled for maintenance</div>
+                <div class="feed-time">3 hr ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="shared-modals"></div>
+  <script src="app.js"></script>
+</body>
+</html>

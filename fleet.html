@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTHAGE WHEELS — Fleet Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-admin">
+
+  <!-- Shared navigation injected here by main.js -->
+  <div id="shared-nav"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="section-header" style="margin-bottom:0">
+        <div>
+          <div class="section-title" style="font-size:28px">Fleet Management</div>
+          <div class="section-sub">Admin — manage all vehicles, statuses, and add new inventory</div>
+        </div>
+        <button class="btn btn-primary" onclick="adminTab('add', document.querySelector('.admin-tab:last-child'))">
+          + Add Vehicle
+        </button>
+      </div>
+
+      <!-- Fleet Overview Stats -->
+      <div class="stats-grid">
+        <div class="stat-card yellow">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Total Fleet</div>
+          <div class="stat-change up">↑ Full inventory</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-value" style="color:var(--green)">7</div>
+          <div class="stat-label">Available</div>
+          <div class="stat-change up">↑ Ready to book</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-value" style="color:#f97316">3</div>
+          <div class="stat-label">On Rent</div>
+          <div class="stat-change down">↓ 2 returning today</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-value" style="color:var(--red)">2</div>
+          <div class="stat-label">Maintenance</div>
+          <div class="stat-change down">↓ Servicing underway</div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <!-- admin-tab: active class toggled by adminTab() in app.js -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="adminTab('fleet', this)">🚗 Fleet Overview</button>
+        <button class="admin-tab" onclick="adminTab('add', this)">➕ Add New Vehicle</button>
+      </div>
+
+      <!-- ─── FLEET PANEL ─── -->
+      <!-- admin-fleet: shown/hidden by adminTab() in app.js -->
+      <div id="admin-fleet">
+        <div class="section-header">
+          <div>
+            <div class="section-title">All Vehicles</div>
+            <div class="section-sub">Toggle status between available and maintenance, or remove vehicles</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Fleet exported!','success')">↓ Export</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Category</th>
+                <th>Daily Rate</th>
+                <th>Status</th>
+                <th>Bookings</th>
+                <th>Revenue</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <!-- admin-tbody: populated dynamically by renderAdminTable() in app.js -->
+            <!-- toggleStatus(id) and removeVehicle(id) are called from injected buttons -->
+            <tbody id="admin-tbody">
+              <tr>
+                <td colspan="7" style="text-align:center;padding:40px;color:var(--muted)">
+                  Loading fleet data…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── ADD VEHICLE PANEL ─── -->
+      <!-- admin-add: shown/hidden by adminTab() in app.js -->
+      <div id="admin-add" style="display:none">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Add New Vehicle</div>
+            <div class="section-sub">Fill out the form below to add a new vehicle to the fleet</div>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:20px">
+
+          <!-- Row 1: Name + Type -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="add-name">Vehicle Name</label>
+              <!-- add-name: read by addVehicle() in app.js -->
+              <input class="form-input" id="add-name" placeholder="e.g. Porsche Cayenne">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-type">Category</label>
+              <!-- add-type: read by addVehicle() in app.js -->
+              <select class="form-select" id="add-type">
+                <option value="sedan">Sedan</option>
+                <option value="suv">SUV</option>
+                <option value="electric">Electric</option>
+                <option value="luxury">Luxury</option>
+                <option value="van">Van</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Rate + Seats -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="add-rate">Daily Rate (TND)</label>
+              <!-- add-rate: read by addVehicle() in app.js -->
+              <input class="form-input" id="add-rate" type="number" placeholder="e.g. 450" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-seats">Seats</label>
+              <!-- add-seats: read by addVehicle() in app.js -->
+              <input class="form-input" id="add-seats" type="number" placeholder="e.g. 5" min="1" max="20">
+            </div>
+          </div>
+
+          <!-- Row 3: Fuel + Transmission -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="add-fuel">Fuel Type</label>
+              <!-- add-fuel: read by addVehicle() in app.js -->
+              <select class="form-select" id="add-fuel">
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="add-trans">Transmission</label>
+              <!-- add-trans: read by addVehicle() in app.js -->
+              <select class="form-select" id="add-trans">
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Image Placeholder Note -->
+          <div style="
+            padding:16px 20px;
+            background: rgba(248,183,58,.05);
+            border: 1px dashed rgba(248,183,58,.2);
+            border-radius: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+          ">
+            <!--
+              NOTE FOR DEVELOPER:
+              After adding a vehicle via this form, open app.js and add an `image` property
+              to the matching vehicle object in the VEHICLES array, e.g.:
+                image: 'images/your-car-photo.jpg'
+              The image should be a 16:9 crop placed in the /images/ directory.
+              Recommended size: 800×450px minimum.
+            -->
+            📸 <strong style="color:var(--text)">Image:</strong> After saving, add the car's image path in the VEHICLES array in <code style="color:var(--accent)">app.js</code> — e.g. <code style="color:var(--accent)">image: 'images/your-car.jpg'</code>. Recommended size: 800×450px.
+          </div>
+
+          <!-- Submit Button -->
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <!-- addVehicle() in app.js reads all add-* fields and pushes to VEHICLES array -->
+            <button class="btn btn-primary" style="flex:1;max-width:260px" onclick="addVehicle()">
+              ✦ Add to Fleet
+            </button>
+            <button class="btn btn-ghost" onclick="
+              document.getElementById('add-name').value='';
+              document.getElementById('add-rate').value='';
+              document.getElementById('add-seats').value='';
+            ">Clear Form</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared modals injected here by main.js -->
+  <div id="shared-modals"></div>
+  <script src="app.js"></script>
+</body>
+</html>

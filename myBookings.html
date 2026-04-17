@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTHAGE WHEELS — My Bookings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-admin">
+
+  <!-- Shared navigation injected here by main.js -->
+  <div id="shared-nav"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="section-header" style="margin-bottom:0">
+        <div>
+          <div class="section-title" style="font-size:28px;display:flex;align-items:center;gap:12px">
+            My Bookings
+            <!-- booking-badge: updated dynamically by populateVehicleSelects() in app.js -->
+            <span id="booking-badge" style="
+              background: var(--accent-soft);
+              color: var(--accent);
+              border: 1px solid rgba(248,183,58,.25);
+              border-radius: 999px;
+              font-size: 14px;
+              font-weight: 700;
+              padding: 4px 14px;
+              font-family: 'JetBrains Mono', monospace;
+            ">0</span>
+          </div>
+          <div class="section-sub">Track and manage your active reservations</div>
+        </div>
+        <button class="btn btn-primary" onclick="openBookingModal()">+ New Booking</button>
+      </div>
+
+      <!-- Booking Stats Strip -->
+      <div class="stats-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="stat-card green">
+          <div class="stat-value" style="color:var(--green)">3</div>
+          <div class="stat-label">Active Bookings</div>
+          <div class="stat-change up">↑ 2 added this week</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-value" style="color:#f97316">2</div>
+          <div class="stat-label">Returning Soon</div>
+          <div class="stat-change down">↓ Due within 48 hrs</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-value" style="color:var(--blue)">TND 13.2K</div>
+          <div class="stat-label">Total Spent (Active)</div>
+          <div class="stat-change up">↑ Across 3 bookings</div>
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
+      <div>
+        <div class="section-header">
+          <div>
+            <div class="section-title">Active Reservations</div>
+            <div class="section-sub">All currently active bookings. Use Extend or Cancel to manage.</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Bookings exported!','success')">↓ Export</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Vehicle</th>
+                <th>Period</th>
+                <th>Duration</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <!-- bookings-tbody: populated dynamically by renderBookings() in app.js -->
+            <tbody id="bookings-tbody">
+              <tr>
+                <td colspan="7" style="text-align:center;padding:40px;color:var(--muted)">
+                  Loading bookings…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Empty State (shown when no bookings exist) -->
+      <div id="bookings-empty" style="display:none;text-align:center;padding:60px 20px;background:rgba(255,255,255,.02);border:1px dashed var(--border);border-radius:28px">
+        <div style="font-size:48px;margin-bottom:16px">📋</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:8px">No Active Bookings</div>
+        <div style="color:var(--muted);margin-bottom:24px">You don't have any active reservations yet. Browse our fleet to get started.</div>
+        <button class="btn btn-primary" onclick="navTo('vehicles')">Browse Vehicles</button>
+      </div>
+
+      <!-- Quick Book Prompt -->
+      <div class="quick-book">
+        <div class="quick-book-title">Ready for your next adventure?</div>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:14px">Browse our premium fleet and make a new reservation in seconds.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="navTo('vehicles')">Browse Vehicles</button>
+          <button class="btn btn-ghost" onclick="navTo('calculator')">Estimate Cost First</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Shared modals injected here by main.js -->
+  <div id="shared-modals"></div>
+  <script src="app.js"></script>
+</body>
+</html>

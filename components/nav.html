@@ -1,0 +1,38 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="index.html" class="topbar-logo">
+      <div class="logo-mark">Carthage<span>Wheels</span></div>
+      <div class="logo-sub">Vehicle Rental System</div>
+    </a>
+  </div>
+
+  <div class="topbar-center">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <nav class="top-nav">
+      <a class="nav-item" href="index.html">Dashboard</a>
+      <a class="nav-item" href="browse_vehicles.html">Browse Vehicles</a>
+      <a class="nav-item" href="myBookings.html">My Bookings</a>
+      <a class="nav-item" href="history.html">History</a>
+      <a class="nav-item" href="calculator.html">Calculator</a>
+      <a class="nav-item admin-only" href="fleet.html">Fleet</a>
+      <a class="nav-item admin-only" href="reports.html">Reports</a>
+    </nav>
+    <div class="search-bar">
+      <span class="search-icon"></span>
+      <input type="text" placeholder="Search vehicles, bookings..." id="global-search" oninput="globalSearch(this.value)">
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="btn btn-primary" onclick="openBookingModal()">+ New Booking</button>
+    <div class="topbar-user">
+      <div class="avatar admin" id="user-avatar">O</div>
+      <div class="topbar-user-info">
+        <div class="user-name" id="user-name">Omar Lassoued</div>
+        <div class="user-role" id="user-role">Administrator</div>
+      </div>
+      <button class="role-toggle" onclick="toggleRole()" id="role-btn">User</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</header>

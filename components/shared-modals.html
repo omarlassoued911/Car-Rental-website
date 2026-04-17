@@ -1,0 +1,72 @@
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Booking</div>
+      <button class="modal-close" onclick="closeModal('booking-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Select Vehicle</label>
+        <select class="form-select" id="modal-vehicle" onchange="modalCalc()">
+          <option value="">Choose vehicle...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Customer Name</label>
+        <input class="form-input" id="modal-customer" placeholder="Full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Pickup Date</label>
+          <input type="date" class="form-input" id="modal-start" onchange="modalCalc()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Return Date</label>
+          <input type="date" class="form-input" id="modal-end" onchange="modalCalc()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pickup Location</label>
+        <input class="form-input" id="modal-location" placeholder="e.g. Airport Terminal 2">
+      </div>
+      <div class="cost-preview" id="modal-cost">
+        <div class="cost-row"><span>Daily Rate</span><span id="mcost-rate">—</span></div>
+        <div class="cost-row"><span>Duration</span><span id="mcost-days">—</span></div>
+        <div class="cost-row"><span>Tax (10%)</span><span id="mcost-tax">—</span></div>
+        <div class="cost-row total"><span>Total</span><span class="val" id="mcost-total">—</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('booking-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title" id="detail-title">Vehicle Details</div>
+      <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('detail-modal')">Close</button>
+      <button class="btn btn-primary" id="detail-book-btn">Book Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="success-modal">
+  <div class="modal" style="max-width: 400px; text-align: center;">
+    <div class="modal-body" style="padding: 40px 20px 20px;">
+      <div style="font-size: 50px; margin-bottom: 15px;">✅</div>
+      <h2 style="margin-bottom: 10px;">Booking Confirmed!</h2>
+      <p id="success-message" style="color: var(--muted); margin-bottom: 25px; line-height: 1.5;"></p>
+      <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('success-modal')">Awesome, thanks!</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+<script src="app.js"></script>

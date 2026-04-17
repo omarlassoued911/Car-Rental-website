@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARTHAGE WHEELS — Cost Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-admin">
+
+  <!-- Shared navigation injected here by main.js -->
+  <div id="shared-nav"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <!-- Page Header -->
+      <div class="section-header" style="margin-bottom:0">
+        <div>
+          <div class="section-title" style="font-size:28px">Cost Calculator</div>
+          <div class="section-sub">Estimate your rental cost with add-ons, taxes, and duration breakdown</div>
+        </div>
+      </div>
+
+      <!-- Calendar Strip — 14-day picker built by buildCalendar() in app.js -->
+      <div class="calc-panel" style="gap:14px">
+        <div class="calc-panel-title">📅 Quick Date Picker</div>
+        <div class="section-sub" style="margin-top:-6px">Click a day to set your pickup date</div>
+        <div class="cal-strip-wrap">
+          <!-- cal-strip: populated dynamically by buildCalendar() in app.js -->
+          <div id="cal-strip">
+            <!-- Day cards injected here by JS with class="cal-day [active]" -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Calculator Layout -->
+      <div class="calc-layout">
+
+        <!-- LEFT: Inputs -->
+        <div class="calc-panel">
+          <div class="calc-panel-title">🚗 Configure Your Rental</div>
+
+          <!-- Vehicle Select -->
+          <!-- calc-vehicle: populated by populateVehicleSelects() in app.js (available vehicles only) -->
+          <div class="form-group">
+            <label class="form-label" for="calc-vehicle">Select Vehicle</label>
+            <select class="form-select" id="calc-vehicle" onchange="calcUpdate()">
+              <option value="" selected readonly>Choose a vehicle...</option>
+              <option value="">Tesla Model 3</option>
+              <option value="">BMW X5</option>
+              <option value="">Honda Civic</option>
+              <option value="">Porsche 911</option>
+              <option value="">Ford Transit</option>
+              <option value="">Toyota Camry</option>
+              <option value="">Audi A4</option>
+              <option value="">Mercedes GLE</option>
+              <option value="">Nissan Leaf</option>
+              <option value="">Ferrari 488</option>
+              <option value="">VW Transporter</option>
+              <option value="">Range Rover</option>
+            </select>
+          </div>
+
+          <!-- Date Range -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="calc-start">Pickup Date</label>
+              <!-- calc-start: default date set by setDefaultDates() in app.js -->
+              <input type="date" class="form-input" id="calc-start" onchange="calcUpdate()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-end">Return Date</label>
+              <!-- calc-end: default date set by setDefaultDates() in app.js -->
+              <input type="date" class="form-input" id="calc-end" onchange="calcUpdate()">
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <!-- addon-list: checkboxes — each input.value = per-day cost in TND -->
+          <!-- calcUpdate() in app.js sums checked values to compute addon total -->
+          <div class="form-group">
+            <label class="form-label">Optional Add-ons</label>
+            <div id="addon-list" style="display:grid;gap:10px">
+
+              <div class="addon-item">
+                <label>
+                  <input type="checkbox" value="15" onchange="calcUpdate()">
+                  <div>
+                    <div class="addon-name">🗺️ GPS Navigation</div>
+                    <div class="addon-desc">Turn-by-turn navigation system</div>
+                  </div>
+                </label>
+                <div class="addon-price">+15 TND/day</div>
+              </div>
+
+              <div class="addon-item">
+                <label>
+                  <input type="checkbox" value="20" onchange="calcUpdate()">
+                  <div>
+                    <div class="addon-name">👶 Child Safety Seat</div>
+                    <div class="addon-desc">Certified rear-facing or booster seat</div>
+                  </div>
+                </label>
+                <div class="addon-price">+20 TND/day</div>
+              </div>
+
+              <div class="addon-item">
+                <label>
+                  <input type="checkbox" value="50" onchange="calcUpdate()">
+                  <div>
+                    <div class="addon-name">🛡️ Full Coverage Insurance</div>
+                    <div class="addon-desc">Zero-excess collision & theft coverage</div>
+                  </div>
+                </label>
+                <div class="addon-price">+50 TND/day</div>
+              </div>
+
+              <div class="addon-item">
+                <label>
+                  <input type="checkbox" value="30" onchange="calcUpdate()">
+                  <div>
+                    <div class="addon-name">🚗 Additional Driver</div>
+                    <div class="addon-desc">Register a second authorised driver</div>
+                  </div>
+                </label>
+                <div class="addon-price">+30 TND/day</div>
+              </div>
+
+              <div class="addon-item">
+                <label>
+                  <input type="checkbox" value="25" onchange="calcUpdate()">
+                  <div>
+                    <div class="addon-name">🔌 EV Charging Kit</div>
+                    <div class="addon-desc">Portable type-2 home charging cable</div>
+                  </div>
+                </label>
+                <div class="addon-price">+25 TND/day</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:4px">
+            <button class="btn btn-primary" style="flex:1" onclick="bookFromCalc()">Book This Vehicle</button>
+            <button class="btn btn-ghost" onclick="resetCalc()">Reset</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Results Panel -->
+        <div style="display:grid;gap:20px;position:sticky;top:100px">
+
+          <!-- Cost Breakdown — shown after vehicle + dates are selected -->
+          <!-- calc-result: shown/hidden by calcUpdate() in app.js -->
+          <div id="calc-result" style="display:none">
+            <div class="calc-panel-title" style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;margin-bottom:14px">
+              💰 Cost Breakdown
+            </div>
+            <div class="cost-preview">
+              <div class="cost-row">
+                <span>Daily Rate</span>
+                <!-- calc-rate: set by calcUpdate() in app.js -->
+                <span class="td-mono" id="calc-rate">—</span>
+              </div>
+              <div class="cost-row">
+                <span>Duration</span>
+                <!-- calc-days: set by calcUpdate() in app.js -->
+                <span class="td-mono" id="calc-days">—</span>
+              </div>
+              <div class="cost-row">
+                <span>Add-ons</span>
+                <!-- calc-addons: set by calcUpdate() in app.js -->
+                <span class="td-mono" id="calc-addons">—</span>
+              </div>
+              <div class="cost-row">
+                <span>Tax (10%)</span>
+                <!-- calc-tax: set by calcUpdate() in app.js -->
+                <span class="td-mono" id="calc-tax">—</span>
+              </div>
+              <div class="cost-row total">
+                <span>Total Estimate</span>
+                <!-- calc-total: set by calcUpdate() in app.js -->
+                <span class="val" id="calc-total">—</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="bookFromCalc()">
+              Book Now →
+            </button>
+          </div>
+
+          <!-- Empty State — shown when inputs are incomplete -->
+          <!-- calc-empty: shown/hidden by calcUpdate() in app.js -->
+          <div id="calc-empty">
+            <div class="calc-panel" style="text-align:center">
+              <div class="calc-empty">
+                <div class="calc-empty-icon">🧮</div>
+                <div class="calc-empty-title">Select a vehicle and dates</div>
+                <div style="font-size:13px;line-height:1.7">
+                  Choose a vehicle and pick-up / return dates on the left to see your full cost breakdown here — including any selected add-ons and taxes.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tips Card -->
+          <div style="
+            background: rgba(248,183,58,.05);
+            border: 1px solid rgba(248,183,58,.15);
+            border-radius: 20px;
+            padding: 20px;
+            display: grid;
+            gap: 12px;
+          ">
+            <div style="font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">
+              ✦ Pricing Tips
+            </div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.75">
+              <div style="margin-bottom:8px">📌 Rates are in <strong style="color:var(--text)">Tunisian Dinar (TND)</strong> and include base hire. Fuel and toll charges are separate.</div>
+              <div style="margin-bottom:8px">📌 Tax is applied at <strong style="color:var(--text)">10%</strong> on the combined base + add-ons total.</div>
+              <div>📌 Bookings made 48h in advance may qualify for a <strong style="color:var(--accent)">5% early-bird discount</strong>.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared modals injected here by main.js -->
+  <div id="shared-modals"></div>
+  <script src="app.js"></script>
+</body>
+</html>
